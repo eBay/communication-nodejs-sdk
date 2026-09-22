@@ -51,7 +51,7 @@ export class MessageClient extends GeneratedRestClient {
   }
 
   async getConversation(
-    conversationId: string,
+    conversationId: NonNullable<GetConversationData["path"]>["conversation_id"],
     query: GetConversationData["query"],
     accessToken?: string,
     requestOptions?: RequestOptions

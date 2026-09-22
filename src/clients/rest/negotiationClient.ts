@@ -30,7 +30,7 @@ export class NegotiationClient extends GeneratedRestClient {
   }
 
   async findEligibleItems(
-    xEbayCMarketplaceId: string,
+    xEbayCMarketplaceId: NonNullable<FindEligibleItemsData["headers"]>["X-EBAY-C-MARKETPLACE-ID"],
     query?: FindEligibleItemsData["query"],
     accessToken?: string,
     requestOptions?: RequestOptions
@@ -47,7 +47,7 @@ export class NegotiationClient extends GeneratedRestClient {
 
   async sendOfferToInterestedBuyers(
     body: SendOfferToInterestedBuyersData["body"],
-    xEbayCMarketplaceId: string,
+    xEbayCMarketplaceId: NonNullable<SendOfferToInterestedBuyersData["headers"]>["X-EBAY-C-MARKETPLACE-ID"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
