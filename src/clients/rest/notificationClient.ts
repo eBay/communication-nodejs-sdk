@@ -41,11 +41,22 @@ import {
   type UpdateConfigData,
   type GetDestinationsData,
   type CreateDestinationData,
+  type GetDestinationData,
   type UpdateDestinationData,
+  type DeleteDestinationData,
+  type GetPublicKeyData,
   type GetSubscriptionsData,
   type CreateSubscriptionData,
   type CreateSubscriptionFilterData,
+  type GetSubscriptionData,
   type UpdateSubscriptionData,
+  type DeleteSubscriptionData,
+  type GetSubscriptionFilterData,
+  type DeleteSubscriptionFilterData,
+  type DisableSubscriptionData,
+  type EnableSubscriptionData,
+  type TestSubscriptionData,
+  type GetTopicData,
   type GetTopicsData,
 } from "../../generated/notification/index.js";
 
@@ -114,7 +125,7 @@ export class NotificationClient extends GeneratedRestClient {
   }
 
   async getDestination(
-    destinationId: string,
+    destinationId: NonNullable<GetDestinationData["path"]>["destination_id"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -129,7 +140,7 @@ export class NotificationClient extends GeneratedRestClient {
   }
 
   async updateDestination(
-    destinationId: string,
+    destinationId: NonNullable<UpdateDestinationData["path"]>["destination_id"],
     body: UpdateDestinationData["body"],
     accessToken?: string,
     requestOptions?: RequestOptions
@@ -146,7 +157,7 @@ export class NotificationClient extends GeneratedRestClient {
   }
 
   async deleteDestination(
-    destinationId: string,
+    destinationId: NonNullable<DeleteDestinationData["path"]>["destination_id"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -161,7 +172,7 @@ export class NotificationClient extends GeneratedRestClient {
   }
 
   async getPublicKey(
-    publicKeyId: string,
+    publicKeyId: NonNullable<GetPublicKeyData["path"]>["public_key_id"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -206,7 +217,7 @@ export class NotificationClient extends GeneratedRestClient {
   }
 
   async createSubscriptionFilter(
-    subscriptionId: string,
+    subscriptionId: NonNullable<CreateSubscriptionFilterData["path"]>["subscription_id"],
     body: CreateSubscriptionFilterData["body"],
     accessToken?: string,
     requestOptions?: RequestOptions
@@ -223,7 +234,7 @@ export class NotificationClient extends GeneratedRestClient {
   }
 
   async getSubscription(
-    subscriptionId: string,
+    subscriptionId: NonNullable<GetSubscriptionData["path"]>["subscription_id"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -238,7 +249,7 @@ export class NotificationClient extends GeneratedRestClient {
   }
 
   async updateSubscription(
-    subscriptionId: string,
+    subscriptionId: NonNullable<UpdateSubscriptionData["path"]>["subscription_id"],
     body: UpdateSubscriptionData["body"],
     accessToken?: string,
     requestOptions?: RequestOptions
@@ -255,7 +266,7 @@ export class NotificationClient extends GeneratedRestClient {
   }
 
   async deleteSubscription(
-    subscriptionId: string,
+    subscriptionId: NonNullable<DeleteSubscriptionData["path"]>["subscription_id"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -270,8 +281,8 @@ export class NotificationClient extends GeneratedRestClient {
   }
 
   async getSubscriptionFilter(
-    filterId: string,
-    subscriptionId: string,
+    filterId: NonNullable<GetSubscriptionFilterData["path"]>["filter_id"],
+    subscriptionId: NonNullable<GetSubscriptionFilterData["path"]>["subscription_id"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -286,8 +297,8 @@ export class NotificationClient extends GeneratedRestClient {
   }
 
   async deleteSubscriptionFilter(
-    filterId: string,
-    subscriptionId: string,
+    filterId: NonNullable<DeleteSubscriptionFilterData["path"]>["filter_id"],
+    subscriptionId: NonNullable<DeleteSubscriptionFilterData["path"]>["subscription_id"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -302,7 +313,7 @@ export class NotificationClient extends GeneratedRestClient {
   }
 
   async disableSubscription(
-    subscriptionId: string,
+    subscriptionId: NonNullable<DisableSubscriptionData["path"]>["subscription_id"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -317,7 +328,7 @@ export class NotificationClient extends GeneratedRestClient {
   }
 
   async enableSubscription(
-    subscriptionId: string,
+    subscriptionId: NonNullable<EnableSubscriptionData["path"]>["subscription_id"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -332,7 +343,7 @@ export class NotificationClient extends GeneratedRestClient {
   }
 
   async testSubscription(
-    subscriptionId: string,
+    subscriptionId: NonNullable<TestSubscriptionData["path"]>["subscription_id"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -347,7 +358,7 @@ export class NotificationClient extends GeneratedRestClient {
   }
 
   async getTopic(
-    topicId: string,
+    topicId: NonNullable<GetTopicData["path"]>["topic_id"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
