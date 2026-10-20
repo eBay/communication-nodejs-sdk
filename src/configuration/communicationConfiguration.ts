@@ -21,6 +21,5 @@ export type CommunicationConfiguration = {
   defaultRequestOptions?: RequestOptions;
   feedbackBaseUrl?: string;
   messageBaseUrl?: string;
-  negotiationBaseUrl?: string;
   notificationBaseUrl?: string;
 };

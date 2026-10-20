@@ -40,12 +40,12 @@ export class FeedbackClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getItemsAwaitingFeedback({
         client: this.client,
         throwOnError: true,
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -55,12 +55,12 @@ export class FeedbackClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getFeedback({
         client: this.client,
         throwOnError: true,
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -70,12 +70,12 @@ export class FeedbackClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       leaveFeedback({
         client: this.client,
         throwOnError: true,
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -85,12 +85,12 @@ export class FeedbackClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getFeedbackRatingSummary({
         client: this.client,
         throwOnError: true,
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -100,12 +100,12 @@ export class FeedbackClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       respondToFeedback({
         client: this.client,
         throwOnError: true,
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }

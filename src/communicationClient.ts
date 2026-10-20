@@ -12,7 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { FeedbackClient, MessageClient, NegotiationClient, NotificationClient } from "./clients/rest/index.js";
+import { DEFAULT_ALLOWED_HOSTS } from "./configuration/allowedHosts.js";
+import { FeedbackClient, MessageClient, NotificationClient } from "./clients/rest/index.js";
 import { KiotaAuthProvider } from "./configuration/kiotaAuthProvider.js";
 import { RequestOptions } from "./configuration/requestOptions.js";
 import type { CommunicationConfiguration } from "./configuration/communicationConfiguration.js";
@@ -23,27 +24,20 @@ const DEFAULT_CONFIG: Required<CommunicationConfiguration> = {
   defaultRequestOptions: new RequestOptions(),
   feedbackBaseUrl: "https://api.ebay.com/commerce/feedback/v1",
   messageBaseUrl: "https://api.ebay.com/commerce/message/v1",
-  negotiationBaseUrl: "https://api.ebay.com/sell/negotiation/v1",
   notificationBaseUrl: "https://api.ebay.com/commerce/notification/v1",
 };
 
-const ALLOWED_HOSTS: readonly string[] = [
-  "api.ebay.com",
-  "api.sandbox.ebay.com",
-  "apim.ebay.com",
-  "apim.sandbox.ebay.com",
-  "apiz.ebay.com",
-  "apiz.sandbox.ebay.com",
-  "graphqlapi.sandbox.ebay.com",
-];
-
 function validateUrl(url: string, allowedHosts: readonly string[]): void {
-  let host: string;
+  let parsed: URL;
   try {
-    host = new URL(url).hostname;
+    parsed = new URL(url);
   } catch (error) {
     throw new Error(`Invalid URL format: ${url}`, { cause: error });
   }
+  if (parsed.protocol !== "https:") {
+    throw new Error(`URL must use https: ${url}`);
+  }
+  const host = parsed.hostname;
   if (!allowedHosts.includes(host)) {
     throw new Error(`Invalid host: ${host}. Must be one of: ${allowedHosts.join(", ")}`);
   }
@@ -53,20 +47,39 @@ function validateUrl(url: string, allowedHosts: readonly string[]): void {
 export class CommunicationClient {
   readonly feedback: FeedbackClient;
   readonly message: MessageClient;
-  readonly negotiation: NegotiationClient;
   readonly notification: NotificationClient;
 
   constructor(config?: CommunicationConfiguration) {
-    const merged: Required<CommunicationConfiguration> = { ...DEFAULT_CONFIG, ...config };
-    const allowedHosts = [...ALLOWED_HOSTS, ...merged.allowedHosts];
+    const { accessToken: providedToken, ...configWithoutToken } = config ?? {};
+    const merged: Required<CommunicationConfiguration> = {
+      ...DEFAULT_CONFIG,
+      ...configWithoutToken,
+    };
+    Object.defineProperty(merged, "accessToken", {
+      value: providedToken ?? "",
+      enumerable: false,
+      writable: true,
+      configurable: true,
+    });
+    Object.defineProperty(merged, "toJSON", {
+      enumerable: false,
+      value: () => {
+        const safe: Record<string, unknown> = {};
+        for (const key of Object.keys(merged)) {
+          if (key !== "accessToken") {
+            safe[key] = merged[key as keyof typeof merged];
+          }
+        }
+        return safe;
+      },
+    });
+    const allowedHosts = [...DEFAULT_ALLOWED_HOSTS, ...merged.allowedHosts];
     validateUrl(merged.feedbackBaseUrl, allowedHosts);
     validateUrl(merged.messageBaseUrl, allowedHosts);
-    validateUrl(merged.negotiationBaseUrl, allowedHosts);
     validateUrl(merged.notificationBaseUrl, allowedHosts);
     const auth = new KiotaAuthProvider(merged);
     this.feedback = new FeedbackClient(merged, auth);
     this.message = new MessageClient(merged, auth);
-    this.negotiation = new NegotiationClient(merged, auth);
     this.notification = new NotificationClient(merged, auth);
   }
 }
