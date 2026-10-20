@@ -15,5 +15,4 @@
 export { GeneratedRestClient } from "./generatedRestClient.js";
 export { FeedbackClient } from "./feedbackClient.js";
 export { MessageClient } from "./messageClient.js";
-export { NegotiationClient } from "./negotiationClient.js";
 export { NotificationClient } from "./notificationClient.js";

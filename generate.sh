@@ -95,12 +95,6 @@ npx --yes \
   -p @hey-api/client-fetch@0.13.1 \
   openapi-ts -i .openapi-ts-work/message.json -o src/generated/message -c @hey-api/client-fetch
 
-echo "Generating negotiation API client..."
-npx --yes \
-  -p @hey-api/openapi-ts@0.70.0 \
-  -p @hey-api/client-fetch@0.13.1 \
-  openapi-ts -i .openapi-ts-work/negotiation.json -o src/generated/negotiation -c @hey-api/client-fetch
-
 echo "Generating notification API client..."
 npx --yes \
   -p @hey-api/openapi-ts@0.70.0 \

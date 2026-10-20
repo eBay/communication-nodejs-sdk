@@ -14,12 +14,11 @@
 
 export { CommunicationClient } from "./communicationClient.js";
 export type { CommunicationConfiguration } from "./configuration/index.js";
-export { TokenContext, RequestOptions, KiotaAuthProvider } from "./configuration/index.js";
+export { DEFAULT_ALLOWED_HOSTS, RequestOptions, KiotaAuthProvider } from "./configuration/index.js";
 export {
   GeneratedRestClient,
   FeedbackClient,
   MessageClient,
-  NegotiationClient,
   NotificationClient,
 } from "./clients/rest/index.js";
 export {
