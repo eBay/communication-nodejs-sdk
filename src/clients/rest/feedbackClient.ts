@@ -17,6 +17,11 @@ import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js
 import type { RequestOptions } from "../../configuration/requestOptions.js";
 import type { CommunicationConfiguration } from "../../configuration/communicationConfiguration.js";
 import {
+  createClient as createHeyApiClient,
+  createConfig as createHeyApiConfig,
+  type Client as HeyApiClient,
+} from "../../generated/feedback/client/index.js";
+import {
   getItemsAwaitingFeedback,
   getFeedback,
   leaveFeedback,
@@ -30,9 +35,10 @@ import {
 } from "../../generated/feedback/index.js";
 
 /** Typed feedback REST wrapper. One method per operationId over the generated hey-api client. */
-export class FeedbackClient extends GeneratedRestClient {
+export class FeedbackClient extends GeneratedRestClient<HeyApiClient> {
   constructor(config: CommunicationConfiguration, auth: KiotaAuthProvider) {
-    super(config.feedbackBaseUrl ?? "https://api.ebay.com/commerce/feedback/v1", auth, config);
+    const baseUrl = config.feedbackBaseUrl ?? "https://api.ebay.com/commerce/feedback/v1";
+    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config);
   }
 
   async getItemsAwaitingFeedback(

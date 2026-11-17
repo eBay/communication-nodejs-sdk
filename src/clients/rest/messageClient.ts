@@ -17,6 +17,11 @@ import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js
 import type { RequestOptions } from "../../configuration/requestOptions.js";
 import type { CommunicationConfiguration } from "../../configuration/communicationConfiguration.js";
 import {
+  createClient as createHeyApiClient,
+  createConfig as createHeyApiConfig,
+  type Client as HeyApiClient,
+} from "../../generated/message/client/index.js";
+import {
   bulkUpdateConversation,
   getConversation,
   getConversations,
@@ -30,9 +35,10 @@ import {
 } from "../../generated/message/index.js";
 
 /** Typed message REST wrapper. One method per operationId over the generated hey-api client. */
-export class MessageClient extends GeneratedRestClient {
+export class MessageClient extends GeneratedRestClient<HeyApiClient> {
   constructor(config: CommunicationConfiguration, auth: KiotaAuthProvider) {
-    super(config.messageBaseUrl ?? "https://api.ebay.com/commerce/message/v1", auth, config);
+    const baseUrl = config.messageBaseUrl ?? "https://api.ebay.com/commerce/message/v1";
+    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config);
   }
 
   async bulkUpdateConversation(

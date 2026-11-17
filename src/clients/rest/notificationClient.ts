@@ -17,6 +17,11 @@ import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js
 import type { RequestOptions } from "../../configuration/requestOptions.js";
 import type { CommunicationConfiguration } from "../../configuration/communicationConfiguration.js";
 import {
+  createClient as createHeyApiClient,
+  createConfig as createHeyApiConfig,
+  type Client as HeyApiClient,
+} from "../../generated/notification/client/index.js";
+import {
   getConfig,
   updateConfig,
   getDestinations,
@@ -61,9 +66,10 @@ import {
 } from "../../generated/notification/index.js";
 
 /** Typed notification REST wrapper. One method per operationId over the generated hey-api client. */
-export class NotificationClient extends GeneratedRestClient {
+export class NotificationClient extends GeneratedRestClient<HeyApiClient> {
   constructor(config: CommunicationConfiguration, auth: KiotaAuthProvider) {
-    super(config.notificationBaseUrl ?? "https://api.ebay.com/commerce/notification/v1", auth, config);
+    const baseUrl = config.notificationBaseUrl ?? "https://api.ebay.com/commerce/notification/v1";
+    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config);
   }
 
   async getConfig(
