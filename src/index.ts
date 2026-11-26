@@ -14,7 +14,7 @@
 
 export { CommunicationClient } from "./communicationClient.js";
 export type { CommunicationConfiguration } from "./configuration/index.js";
-export { DEFAULT_ALLOWED_HOSTS, RequestOptions, KiotaAuthProvider } from "./configuration/index.js";
+export { DEFAULT_ALLOWED_HOSTS, LOOPBACK_HOSTS, RequestOptions, KiotaAuthProvider } from "./configuration/index.js";
 export {
   GeneratedRestClient,
   FeedbackClient,

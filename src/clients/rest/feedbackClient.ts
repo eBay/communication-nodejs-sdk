@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import { GeneratedRestClient } from "./generatedRestClient.js";
+import { assertTrustedUrl } from "../../configuration/allowedHosts.js";
 import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js";
 import type { RequestOptions } from "../../configuration/requestOptions.js";
 import type { CommunicationConfiguration } from "../../configuration/communicationConfiguration.js";
@@ -38,7 +39,8 @@ import {
 export class FeedbackClient extends GeneratedRestClient<HeyApiClient> {
   constructor(config: CommunicationConfiguration, auth: KiotaAuthProvider) {
     const baseUrl = config.feedbackBaseUrl ?? "https://api.ebay.com/commerce/feedback/v1";
-    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config);
+    assertTrustedUrl(baseUrl, config.allowedHosts);
+    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config, baseUrl);
   }
 
   async getItemsAwaitingFeedback(
