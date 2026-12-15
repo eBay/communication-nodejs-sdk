@@ -51,7 +51,6 @@ export class MessageClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       bulkUpdateConversation({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
@@ -67,7 +66,6 @@ export class MessageClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getConversation({
         client: this.client,
-        throwOnError: true,
         path: { conversation_id: conversationId },
         query,
         headers: this.headers(accessToken, requestOptions),
@@ -83,7 +81,6 @@ export class MessageClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getConversations({
         client: this.client,
-        throwOnError: true,
         query,
         headers: this.headers(accessToken, requestOptions),
       })
@@ -98,7 +95,6 @@ export class MessageClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       sendMessage({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
@@ -113,7 +109,6 @@ export class MessageClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       updateConversation({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })

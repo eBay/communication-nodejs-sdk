@@ -81,7 +81,6 @@ export class NotificationClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getConfig({
         client: this.client,
-        throwOnError: true,
         headers: this.headers(accessToken, requestOptions),
       })
     );
@@ -95,7 +94,6 @@ export class NotificationClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       updateConfig({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
@@ -110,7 +108,6 @@ export class NotificationClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getDestinations({
         client: this.client,
-        throwOnError: true,
         query,
         headers: this.headers(accessToken, requestOptions),
       })
@@ -125,7 +122,6 @@ export class NotificationClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       createDestination({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
@@ -140,7 +136,6 @@ export class NotificationClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getDestination({
         client: this.client,
-        throwOnError: true,
         path: { destination_id: destinationId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -156,7 +151,6 @@ export class NotificationClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       updateDestination({
         client: this.client,
-        throwOnError: true,
         path: { destination_id: destinationId },
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
@@ -172,7 +166,6 @@ export class NotificationClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       deleteDestination({
         client: this.client,
-        throwOnError: true,
         path: { destination_id: destinationId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -187,7 +180,6 @@ export class NotificationClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getPublicKey({
         client: this.client,
-        throwOnError: true,
         path: { public_key_id: publicKeyId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -202,7 +194,6 @@ export class NotificationClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getSubscriptions({
         client: this.client,
-        throwOnError: true,
         query,
         headers: this.headers(accessToken, requestOptions),
       })
@@ -217,7 +208,6 @@ export class NotificationClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       createSubscription({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
@@ -233,7 +223,6 @@ export class NotificationClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       createSubscriptionFilter({
         client: this.client,
-        throwOnError: true,
         path: { subscription_id: subscriptionId },
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
@@ -249,7 +238,6 @@ export class NotificationClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getSubscription({
         client: this.client,
-        throwOnError: true,
         path: { subscription_id: subscriptionId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -265,7 +253,6 @@ export class NotificationClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       updateSubscription({
         client: this.client,
-        throwOnError: true,
         path: { subscription_id: subscriptionId },
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
@@ -281,7 +268,6 @@ export class NotificationClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       deleteSubscription({
         client: this.client,
-        throwOnError: true,
         path: { subscription_id: subscriptionId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -297,7 +283,6 @@ export class NotificationClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getSubscriptionFilter({
         client: this.client,
-        throwOnError: true,
         path: { filter_id: filterId, subscription_id: subscriptionId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -313,7 +298,6 @@ export class NotificationClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       deleteSubscriptionFilter({
         client: this.client,
-        throwOnError: true,
         path: { filter_id: filterId, subscription_id: subscriptionId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -328,7 +312,6 @@ export class NotificationClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       disableSubscription({
         client: this.client,
-        throwOnError: true,
         path: { subscription_id: subscriptionId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -343,7 +326,6 @@ export class NotificationClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       enableSubscription({
         client: this.client,
-        throwOnError: true,
         path: { subscription_id: subscriptionId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -358,7 +340,6 @@ export class NotificationClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       testSubscription({
         client: this.client,
-        throwOnError: true,
         path: { subscription_id: subscriptionId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -373,7 +354,6 @@ export class NotificationClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getTopic({
         client: this.client,
-        throwOnError: true,
         path: { topic_id: topicId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -388,7 +368,6 @@ export class NotificationClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getTopics({
         client: this.client,
-        throwOnError: true,
         query,
         headers: this.headers(accessToken, requestOptions),
       })
