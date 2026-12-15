@@ -51,7 +51,6 @@ export class FeedbackClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getItemsAwaitingFeedback({
         client: this.client,
-        throwOnError: true,
         query,
         headers: this.headers(accessToken, requestOptions),
       })
@@ -66,7 +65,6 @@ export class FeedbackClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getFeedback({
         client: this.client,
-        throwOnError: true,
         query,
         headers: this.headers(accessToken, requestOptions),
       })
@@ -81,7 +79,6 @@ export class FeedbackClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       leaveFeedback({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
@@ -96,7 +93,6 @@ export class FeedbackClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getFeedbackRatingSummary({
         client: this.client,
-        throwOnError: true,
         query,
         headers: this.headers(accessToken, requestOptions),
       })
@@ -111,7 +107,6 @@ export class FeedbackClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       respondToFeedback({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
