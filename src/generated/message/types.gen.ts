@@ -314,7 +314,7 @@ export type MessageMedia = {
      */
     mediaName?: string;
     /**
-     * The type of media attached to the message.<br><br><strong>Valid values:</strong><ul><li><code>IMAGE</code></li><li><code>PDF</code></li><li><code>DOC</code></li><li><code>TXT</code></li></ul>
+     * The type of media attached to the message.<br><br><strong>Valid value:</strong><ul><li><code>IMAGE</code></li></ul>Supported image formats include <code>.png</code>, <code>.jpg</code>, etc.
      */
     mediaType?: string;
     /**
