@@ -39,7 +39,7 @@ export type AwaitingFeedback = {
      */
     orderLineItemId: string;
     /**
-     * This array contains a list of available values for use in a particular rating as well as whether the value is enabled. This is dependent on what seller ratings the buyer's order partner qualifies.<br><p><span class="tablenote"><span style="color:#004680"><strong>Note: </strong>Rating templates should only be returned to the user in their role as a buyer; only sellers have Detailed Seller Ratings (DSRs). </span></p><p>Use the metadata returned here when leaving DSR ratings through the <strong>leaveFeedback</strong> method. The key field in this container is the <strong>ratingKey</strong> field. See <strong>FeedbackRatingTypeEnum</strong> for its values. The other metadata returned in this container apply to each <strong>ratingKey</strong> value that is returned.</p>
+     * This array contains a list of available values for use in a particular rating as well as whether the value is enabled. This is dependent on what seller ratings the buyer's order partner qualifies for.<br><p><span class="tablenote"><span style="color:#004680"><strong>Note: </strong>Rating templates should only be returned to the user in their role as a buyer; only sellers have Detailed Seller Ratings (DSRs). </span></p><p>Use the metadata returned here when leaving DSR ratings through the <strong>leaveFeedback</strong> method. The key field in this container is the <strong>ratingKey</strong> field. See <strong>FeedbackRatingTypeEnum</strong> for its values. The other metadata returned in this container apply to each <strong>ratingKey</strong> value that is returned.</p>
      */
     ratingTemplates: Array<FeedbackRatingTemplateType>;
     /**
@@ -57,7 +57,7 @@ export type AwaitingFeedbackResponse = {
      */
     itemsAwaitingFeedbackCount: ItemsAwaitingFeedbackCount;
     /**
-     * This array contains the details for each line item awaiting feedback. An empty array is returned if no line items are awaiting feedback or that match the filter criteria.
+     * This array contains the details for each line item awaiting feedback. An empty array is returned if no line items are awaiting feedback or none match the filter criteria.
      */
     lineItems: Array<AwaitingFeedback>;
     /**
@@ -89,7 +89,7 @@ export type Comment = {
 };
 
 /**
- * This type provides fields that descrbes timing associated with the comment.
+ * This type provides fields that describe timing associated with the comment.
  */
 export type CommentCommentPeriod = {
     /**
@@ -107,7 +107,7 @@ export type CommentCommentPeriod = {
  */
 export type Error = {
     /**
-     * Identifies the type of erro.
+     * Identifies the type of error.
      */
     category?: string;
     /**
@@ -135,7 +135,7 @@ export type Error = {
      */
     outputRefIds?: Array<string>;
     /**
-     * An array of name/value pairs that describe details the error condition. These are useful when multiple errors are returned.
+     * An array of name/value pairs that describe details of the error condition. These are useful when multiple errors are returned.
      */
     parameters?: Array<ErrorParameter>;
     /**
@@ -170,7 +170,7 @@ export type FeedbackCommentStateEnum = 'ENTERED' | 'WITHDRAWN' | 'HIDDEN' | 'REV
  */
 export type FeedbackDetail = {
     /**
-     * If the returned value is <code>true</code>, feedback was generated and added automatically by eBay. If a seller has a feedback score 10 or less, eBay automatically leaves feedback. The buyer can choose to override the eBay feedback and leave feedback of their own. <br><p><span class="tablenote"><span style="color:#004680"><strong>Note: </strong>Detailed Seller Ratings (DSRs) are not provided by eBay, only a predefined comment and a positive rating.</span></p>
+     * If the returned value is <code>true</code>, feedback was generated and added automatically by eBay. If a seller has a feedback score of 10 or less, eBay automatically leaves feedback. The buyer can choose to override the eBay feedback and leave feedback of their own. <br><p><span class="tablenote"><span style="color:#004680"><strong>Note: </strong>Detailed Seller Ratings (DSRs) are not provided by eBay, only a predefined comment and a positive rating.</span></p>
      */
     automatedFeedback: boolean;
     /**
@@ -198,7 +198,7 @@ export type FeedbackDetail = {
      */
     feedbackId: string;
     /**
-     * This array contains a list of ratings attached to feedback.<br><p><span class="tablenote"><span style="color:#004680"><strong>Note: </strong>This array only applies to buyers feedback for sellers (sellers can only give positive feedback to buyers).</span></p>
+     * This array contains a list of ratings attached to feedback.<br><p><span class="tablenote"><span style="color:#004680"><strong>Note: </strong>This array only applies to buyers' feedback for sellers (sellers can only give positive feedback to buyers).</span></p>
      */
     feedbackRatings?: Array<FeedbackRating>;
     /**
@@ -373,7 +373,7 @@ export type FeedbackRatingTypeEnum = 'OVERALL_EXPERIENCE' | 'OVERALL_EXPERIENCE_
  */
 export type FeedbackRatingValueDistribution = {
     /**
-     * An integer representing the number of occurrences for a specific feedback rating <strong>value</strong>. For example, for the <code>POSITIVE</code> <strong>value</strong>, a <code>3</code> returned as the <strong>count</strong> represents three positive ratings were returned.
+     * An integer representing the number of occurrences for a specific feedback rating <strong>value</strong>. For example, for the <code>POSITIVE</code> <strong>value</strong>, a <code>3</code> returned as the <strong>count</strong> indicates that three positive ratings were returned.
      */
     count?: number;
     /**
@@ -388,7 +388,7 @@ export type FeedbackRatingValueDistribution = {
 export type FeedbackRatingValueTypeEnum = 'RANGE' | 'FREETEXT' | 'PREDEFINED';
 
 /**
- * This enumerated type defines the possible rating values that can be assigned for specific feedback criteria when leaving feedback. | - **POSITIVE**: This value indicates that the feedback expresses satisfaction with the transaction or experience. This typically reflects a successful and favorable interaction between the buyer and seller. - **NEUTRAL**: This value indicates that the feedback is neither distinctly favorable nor unfavorable. The transaction was completed, but did not fully meet expectations, or was considered average. - **NEGATIVE**:This value indicates dissatisfaction with the transaction or experience. This type of feedback highlights issues or problems that occurred, signaling that the buyer or seller was not satisfied.
+ * This enumerated type defines the possible rating values that can be assigned for specific feedback criteria when leaving feedback. | - **POSITIVE**: This value indicates that the feedback expresses satisfaction with the transaction or experience. This typically reflects a successful and favorable interaction between the buyer and seller. - **NEUTRAL**: This value indicates that the feedback is neither distinctly favorable nor unfavorable. The transaction was completed, but did not fully meet expectations, or was considered average. - **NEGATIVE**: This value indicates dissatisfaction with the transaction or experience. This type of feedback highlights issues or problems that occurred, signaling that the buyer or seller was not satisfied.
  */
 export type FeedbackRatingValuesEnum = 'POSITIVE' | 'NEUTRAL' | 'NEGATIVE';
 
@@ -557,7 +557,7 @@ export type OrderLineItemSummary = {
      */
     orderLineItemId?: string;
     /**
-     * This container indicates if the time since the item was bought on eBay is less than, more than, or equal to 90 days
+     * This container indicates if the time since the item was bought on eBay is less than, more than, or equal to 90 days.
      */
     transactionPeriod: TransactionPeriod;
 };
@@ -727,7 +727,7 @@ export type Topic = {
      */
     fineTopic?: string;
     /**
-     * This array lists any text snippets, phrases, or examples from the feedback that supports the detected topic.
+     * This array lists any text snippets, phrases, or examples from the feedback that support the detected topic.
      */
     highlightedTexts?: Array<string>;
     /**
@@ -821,7 +821,7 @@ export type GetFeedbackData = {
          */
         feedback_type: string;
         /**
-         * Use this parameter to limit the response based on the specified filter parameters as follows: <br><ul><li><strong>commentType</strong>: Return only feedback with the set type of comments. Comment types available are <code>POSITIVE</code>, <code>NEUTRAL</code>, or <code>NEGATIVE</code>. <p><span class="tablenote"><span style="color:#004680"><strong>Note: </strong>Sellers can only provide positive feedback.</span></p> </li><li><strong>filterImage</strong>: Return feedback dependent on if images are included. Filter values available:<ul><li><code>true</code>: Return only feedback with images</li><li><code>false</code>: Return feedback with or without images</li></ul></li><li><strong>topics</strong>: Uses AI to generate items returned that are associated with the set topic. For example, if you set <code>topics:shipping</code>, only feedback comments about shipping are returned. Topics available are <code>shipping</code>, <code>service</code>, <code>packaging</code>, <code>description</code>, <code>seller-satisfaction</code>, <code>overall-satisfaction</code>, <code>refund</code>, <code>inventory</code>, <code>customer loyalty</code>, <code>seller-other</code>, <code>quality</code>, <code>price</code>, <code>condition</code>, <code>fit</code>, <code>appearance</code>, <code>dimensions</code>, <code>usage</code>, <code>product-satisfaction</code>, <code>product-other</code>, and <code>extras</code>.<br><br>See <a href="/develop/guides-v2/communications/sell-communications-guide#retrieve-ai-filtered-items" target="_blank">Retrieve AI-filtered feedback</a> for an example.</li><li><strong>period</strong>: Filter results by the number of days to look back for feedback. If not set, lifetime results are returned. Supported values are <code>30</code>, <code>180</code>, or <code>365</code>.</li><li><strong>role</strong>: Filter results by the role of the user providing feedback. Roles available are <code>BUYER</code> or <code>SELLER</code>.</li><li><strong>showAutomatedFeedback</strong>: Filter results to include automated feedback left by eBay  entries. For sellers with less than a 10 feedback score, an automated feedback message on behalf of eBay is returned.<ul><li><code>true</code>: Return automated feedback including both user and eBay generated feedback</li><li><code>false</code>: Do not return eBay's automatic feedback for seller in response (default)</li></ul></li></ul>Send the filter as a query parameter in a comma-separated <em>name</em>:<em>value</em> list. For example:  <br><br><code>filter=commentType:POSITIVE,filterImage:true,topics:fit,period:30,role:SELLER,showAutomatedFeedback:true</code></p>
+         * Use this parameter to limit the response based on the specified filter parameters as follows: <br><ul><li><strong>commentType</strong>: Return only feedback with the set type of comments. Comment types available are <code>POSITIVE</code>, <code>NEUTRAL</code>, or <code>NEGATIVE</code>. <p><span class="tablenote"><span style="color:#004680"><strong>Note: </strong>Sellers can only provide positive feedback.</span></p> </li><li><strong>filterImage</strong>: Return feedback dependent on if images are included. Filter values available:<ul><li><code>true</code>: Return only feedback with images</li><li><code>false</code>: Return feedback with or without images</li></ul></li><li><strong>topics</strong>: Uses AI to generate items returned that are associated with the set topic. For example, if you set <code>topics:shipping</code>, only feedback comments about shipping are returned. Topics available are <code>shipping</code>, <code>service</code>, <code>packaging</code>, <code>description</code>, <code>seller-satisfaction</code>, <code>overall-satisfaction</code>, <code>refund</code>, <code>inventory</code>, <code>customer loyalty</code>, <code>seller-other</code>, <code>quality</code>, <code>price</code>, <code>condition</code>, <code>fit</code>, <code>appearance</code>, <code>dimensions</code>, <code>usage</code>, <code>product-satisfaction</code>, <code>product-other</code>, and <code>extras</code>.<br><br>See <a href="/develop/guides-v2/communications/sell-communications-guide#retrieve-ai-filtered-items" target="_blank">Retrieve AI-filtered feedback</a> for an example.</li><li><strong>period</strong>: Filter results by the number of days to look back for feedback. If not set, lifetime results are returned. Supported values are <code>30</code>, <code>180</code>, or <code>365</code>.</li><li><strong>role</strong>: Filter results by the role of the user providing feedback. Roles available are <code>BUYER</code> or <code>SELLER</code>.</li><li><strong>showAutomatedFeedback</strong>: Filter results to include automated feedback entries left by eBay. For sellers with less than a 10 feedback score, an automated feedback message on behalf of eBay is returned.<ul><li><code>true</code>: Return automated feedback including both user and eBay generated feedback</li><li><code>false</code>: Do not return eBay's automatic feedback for seller in response (default)</li></ul></li></ul>Send the filter as a query parameter in a comma-separated <em>name</em>:<em>value</em> list. For example:  <br><br><code>filter=commentType:POSITIVE,filterImage:true,topics:fit,period:30,role:SELLER,showAutomatedFeedback:true</code></p>
          */
         filter?: string;
         /**
@@ -882,7 +882,7 @@ export type GetFeedbackResponse2 = GetFeedbackResponses[keyof GetFeedbackRespons
 
 export type LeaveFeedbackData = {
     /**
-     * Request body for leaving feedback. Required fields: commentText (the text of the feedback comment), commentType (acceptable values - [POSITIVE, NEUTRAL, NEGATIVE]), listingId (the listingId of the item the feedback is being left for), transactionId (the transactionId for the order), orderLineItemId (Search by order line item ID. order line item id is a concatenation of listing ID and transaction ID, joined by `-`. Ex `listing_id-transaction_id`), sellerRatings (array of ratings with keys - [ON_TIME_DELIVERY, ITEM_AS_DESCRIBED, COMMUNICATION, SHIPPING_CHARGES, SHIPPING_TIME]), images (array of images with url field, can add upto 5 images)
+     * Request body for leaving feedback. Required fields: commentText (the text of the feedback comment), commentType (acceptable values - [POSITIVE, NEUTRAL, NEGATIVE]), listingId (the listingId of the item the feedback is being left for), transactionId (the transactionId for the order), orderLineItemId (Search by order line item ID. The order line item ID is a concatenation of listing ID and transaction ID, joined by `-`. Ex `listing_id-transaction_id`), sellerRatings (array of ratings with keys - [ON_TIME_DELIVERY, ITEM_AS_DESCRIBED, COMMUNICATION, SHIPPING_CHARGES, SHIPPING_TIME]), images (array of images with url field, can add up to 5 images)
      */
     body?: LeaveFeedbackRequest;
     headers: {
