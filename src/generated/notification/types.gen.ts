@@ -29,7 +29,7 @@ export type Config = {
 };
 
 /**
- * An enumerated type that represents the business context of a notification. | **BUY**: This value represents notifications related to buyer-side use cases (buying flows and behavior). - **SELL**: This value represents notifications related to seller-side use cases (listing, selling, and order handling). - **COMMERCE**: This value represents notifications that apply to broader commerce flows spanning buy/sell (e.g., account or marketplace–level events). - **DEVELOPER**: This value represents notifications aimed at developer-level concerns or tooling.
+ * An enumerated type that represents the business context of a notification. | **BUY**: This value represents notifications related to buyer-side use cases (buying flows and behavior). - **SELL**: This value represents notifications related to seller-side use cases (listing, selling, and order handling). - **COMMERCE**: This value represents notifications that apply to broader commerce flows spanning buy/sell (e.g., account or marketplace-level events). - **DEVELOPER**: This value represents notifications aimed at developer-level concerns or tooling.
  */
 export type ContextEnum = 'BUY' | 'SELL' | 'COMMERCE' | 'DEVELOPER';
 
@@ -171,7 +171,7 @@ export type Error = {
      */
     errorId?: number;
     /**
-     * An array of request elements most closely associated to the error.
+     * An array of request elements most closely associated with the error.
      */
     inputRefIds?: Array<string>;
     /**
@@ -183,11 +183,11 @@ export type Error = {
      */
     message?: string;
     /**
-     * An array of request elements most closely associated to the error.
+     * An array of request elements most closely associated with the error.
      */
     outputRefIds?: Array<string>;
     /**
-     * An array of name/value pairs that describe details the error condition. These are useful when multiple errors are returned.
+     * An array of name/value pairs that describe details of the error condition. These are useful when multiple errors are returned.
      */
     parameters?: Array<ErrorParameter>;
     /**
@@ -1068,7 +1068,7 @@ export type DeleteSubscriptionFilterData = {
     body?: never;
     path: {
         /**
-         * The unique identifier of the subscription filter to delete.  Filter ID values, if configured for a subscription, will be shown in the <b>subscriptions.filterId</b> field in <b>getSubscription</b> and <b>getSubscription</b> responses. The filter ID value is also returned in the Location response header when a filter is created with <a href="/develop/api/sell/notification_api#sell-notification_api-subscription-createsubscriptionfilter">createSubscriptionFilter</a>.
+         * The unique identifier of the subscription filter to delete.  Filter ID values, if configured for a subscription, will be shown in the <b>subscriptions.filterId</b> field in <b>getSubscription</b> and <b>getSubscriptions</b> responses. The filter ID value is also returned in the Location response header when a filter is created with <a href="/develop/api/sell/notification_api#sell-notification_api-subscription-createsubscriptionfilter">createSubscriptionFilter</a>.
          */
         filter_id: string;
         /**
@@ -1114,7 +1114,7 @@ export type GetSubscriptionFilterData = {
     body?: never;
     path: {
         /**
-         * The unique identifier of the subscription filter.  Filter ID values, if configured for a subscription, will be shown in the <b>subscriptions.filterId</b> field in <b>getSubscription</b> and <b>getSubscription</b> responses. The filter ID value is also returned in the Location response header when a filter is created with <b>createSubscriptionFilter</b>.
+         * The unique identifier of the subscription filter.  Filter ID values, if configured for a subscription, will be shown in the <b>subscriptions.filterId</b> field in <b>getSubscription</b> and <b>getSubscriptions</b> responses. The filter ID value is also returned in the Location response header when a filter is created with <b>createSubscriptionFilter</b>.
          */
         filter_id: string;
         /**

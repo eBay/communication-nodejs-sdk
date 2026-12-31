@@ -167,7 +167,7 @@ export type Error = {
      */
     outputRefIds?: Array<string>;
     /**
-     * An array of name/value pairs that describe details the error condition. These are useful when multiple errors are returned.
+     * An array of name/value pairs that describe details of the error condition. These are useful when multiple errors are returned.
      */
     parameters?: Array<ErrorParameter>;
     /**
@@ -272,7 +272,7 @@ export type GetMessagesByConversationIdResponse = {
  */
 export type MessageDetail = {
     /**
-     * The date,  in ISO 8601 format, the message was received.
+     * The date, in ISO 8601 format, on which the message was received.
      */
     createdDate: string;
     /**
@@ -314,7 +314,7 @@ export type MessageMedia = {
      */
     mediaName?: string;
     /**
-     * The type of media attached to the message.<br><br><strong>Valid values:</strong><ul><li><code>IMAGE</code></li><li><code>PDF</code></li><li><code>DOC</code></li><li><code>TXT</code></li></ul>
+     * The type of media attached to the message.<br><br><strong>Valid value:</strong><ul><li><code>IMAGE</code></li></ul>Supported image formats include <code>.png</code>, <code>.jpg</code>, etc.
      */
     mediaType?: string;
     /**
@@ -472,7 +472,7 @@ export type GetConversationData = {
     body?: never;
     path: {
         /**
-         * This path parameters specify the unique identifier of the conversation that is to be retrieved.<br><br>Use the <a href="/develop/api/sell/message_api#sell-message_api-conversation-getconversations">getConversations</a> method to retrieve conversation ID values.
+         * This path parameter specifies the unique identifier of the conversation that is to be retrieved.<br><br>Use the <a href="/develop/api/sell/message_api#sell-message_api-conversation-getconversations">getConversations</a> method to retrieve conversation ID values.
          */
         conversation_id: string;
     };
